@@ -1,0 +1,9 @@
+type Cat {
+  id: ID!
+  name: String!
+  location: String
+}
+
+type Query {
+  cats: [Cat!]!
+}
