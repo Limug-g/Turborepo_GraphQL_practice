@@ -1,9 +1,19 @@
 type Cat {
   id: ID!
   name: String!
-  location: String
+  place: String
+  protector: User!
 }
+
+type User {
+  id: ID!
+  nickname: String!
+  email: String!
+  cats: [Cat!]!
+  } 
 
 type Query {
   cats: [Cat!]!
+  users: [User!]!
+  user(id: ID!): User
 }
