@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { z } from 'zod';
 
 export const envSchema = z
@@ -27,3 +28,8 @@ export const envSchema = z
 
 //infer를 사용해서 envSchema에 적힌 속성들을 그대로 가져야되는 타입으로 선언
 export type Env = z.infer<typeof envSchema>;
+
+const ENV_FILE = 'env/.env.development';
+if (existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
+
+export const config = envSchema.parse(process.env);
