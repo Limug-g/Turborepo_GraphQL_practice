@@ -1,0 +1,21 @@
+// use prisma-8
+enum OAuthProvider {
+  @@type("pg/text@1")
+  KAKAO
+  NAVER
+}
+
+namespace public {
+  model User {
+    id         Int                      @id @default(autoincrement())
+    email      String?                  @unique
+    nickname   String                   @unique
+    provider   OAuthProvider
+    providerId String                   @map("provider_id") //데이터베이스에서 이름을 다시 바꾸는것
+    createdAt  TimestamptzString        @default(now()) @map("created_at")
+    updatedAt  temporal.UpdatedAtString @map("updated_at")
+
+    @@unique([provider, providerId]) // 같은 소셜아이디로 중복 가입 방지
+    @@map("user")
+  }
+}
