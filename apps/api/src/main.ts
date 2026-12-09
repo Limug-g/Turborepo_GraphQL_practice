@@ -2,7 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import cookieParser from 'cookie-parser';
 import { ConfigService } from '@nestjs/config';
-import { type Env } from './config/env.schema.js';
+import { type Env } from './config/config.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
