@@ -10,7 +10,7 @@ export const DB = Symbol('DB'); // 주입받을 때 쓰는 이름표
   providers: [
     {
       provide: DB,
-      inject: [ConfigService], // ConfigService를 받아서 아래 함수에 넘겨 준다
+      inject: [ConfigService], // ConfigService를 nest/config로 부터 받아서 아래 함수에 넘겨 준다
       useFactory: (config: ConfigService<Env, true>) =>
         createDb(config.get('DATABASE_URL', { infer: true })),
     },
