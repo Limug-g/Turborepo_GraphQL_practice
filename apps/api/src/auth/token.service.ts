@@ -20,6 +20,7 @@ export class TokenService {
   readonly #accessSecret;
   readonly #refreshSecret;
 
+  //ConfigService를 외부(nest)로부터 주입 받는다 그래서 생성자에 넣어준다
   constructor(config: ConfigService<Env, true>) {
     //{infer: true} -> config에서 get으로 꺼내오는 타입을 추론하여 맞춰준다
     this.#accessSecret = config.get('JWT_ACCESS_SECRET', { infer: true });

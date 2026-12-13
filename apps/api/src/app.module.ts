@@ -5,6 +5,7 @@ import { HealthController } from './health/health.controller.js';
 import { ConfigModule } from '@nestjs/config';
 import { envSchema } from './config/config.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
       validationSchema: envSchema, //검사 규칙
     }),
     PrismaModule,
+    AuthModule,
   ],
   controllers: [AppController, HealthController],
   providers: [AppService],
